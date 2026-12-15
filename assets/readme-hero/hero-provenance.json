@@ -1,0 +1,91 @@
+{
+  "repo": "es-uuid",
+  "title": "ESUUID",
+  "subtitle": "128 bits. Distinct identities.",
+  "description": "Three identity cards shift in depth, each carrying a distinct deterministic 128-bit specimen.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 10000,
+  "fps": 12,
+  "svgSha256": "d6b0439c61f4e89840944b656ad77b270b21717a47835300e5f654d664582031",
+  "stillSha256": "fa03e3571283af1cb6bdf0535a0ec1014a521b29c707d46181995f245d10aba2",
+  "sieveReport": {
+    "strategy": "hybrid",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 120,
+    "sampleCount": 4077216,
+    "durationMs": 10000,
+    "fps": 12,
+    "bytes": 2160856,
+    "staticCells": 26445,
+    "dynamicCells": 7251,
+    "changedCells": 53262,
+    "loopSeamCells": 0,
+    "cohorts": 6184,
+    "tracks": 244,
+    "paths": 245,
+    "geometryCopies": 78589,
+    "selectionScore": 3160280,
+    "candidateBytes": {
+      "cohorts": 2135813,
+      "intervals": 1480698,
+      "dyadic": 2198821,
+      "hybrid": 2160856
+    },
+    "candidateMetrics": {
+      "cohorts": {
+        "bytes": 2135813,
+        "tracks": 6184,
+        "paths": 6185,
+        "geometryCopies": 7251,
+        "score": 27465477
+      },
+      "intervals": {
+        "bytes": 1480698,
+        "tracks": 3126,
+        "paths": 3127,
+        "geometryCopies": 29115,
+        "score": 14284794,
+        "peakVisibleTracks": 756
+      },
+      "dyadic": {
+        "bytes": 2198821,
+        "tracks": 236,
+        "paths": 237,
+        "geometryCopies": 80073,
+        "score": 3165477,
+        "peakVisibleTracks": 7
+      },
+      "hybrid": {
+        "bytes": 2160856,
+        "tracks": 244,
+        "paths": 245,
+        "geometryCopies": 78589,
+        "score": 3160280,
+        "peakVisibleTracks": 10
+      }
+    },
+    "skippedCandidates": [
+      "frames"
+    ],
+    "skipReasons": {
+      "frames": "byte lower bound"
+    },
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}
