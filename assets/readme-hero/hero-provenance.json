@@ -2,7 +2,7 @@
   "repo": "es-uuid",
   "title": "ESUUID",
   "subtitle": "128 bits. Distinct identities.",
-  "description": "Three identity cards shift in depth, each carrying a distinct deterministic 128-bit specimen.",
+  "description": "Three graphic objects receive distinct UUID-format identifiers. The objects reorder, but their actual 128-bit identity patterns remain attached to the same objects.",
   "versions": {
     "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
     "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
@@ -14,68 +14,68 @@
     400
   ],
   "duration": 10000,
-  "fps": 12,
-  "svgSha256": "d6b0439c61f4e89840944b656ad77b270b21717a47835300e5f654d664582031",
-  "stillSha256": "fa03e3571283af1cb6bdf0535a0ec1014a521b29c707d46181995f245d10aba2",
+  "fps": 16,
+  "svgSha256": "bba24ea3bfe8a2a7a6c7b015544979ffabf22942820b07761c4af41f71571864",
+  "stillSha256": "4c2645cc39db42ec9b4be3ddae786c4e1ec3af6b143863bc1826abc9b254ac0a",
   "sieveReport": {
     "strategy": "hybrid",
     "objective": "playback",
-    "width": 216,
-    "height": 156,
-    "columns": 216,
-    "rows": 156,
-    "cells": 33696,
-    "intervals": 120,
-    "sampleCount": 4077216,
+    "width": 320,
+    "height": 224,
+    "columns": 320,
+    "rows": 224,
+    "cells": 71680,
+    "intervals": 160,
+    "sampleCount": 11540480,
     "durationMs": 10000,
-    "fps": 12,
-    "bytes": 2160856,
-    "staticCells": 26445,
-    "dynamicCells": 7251,
-    "changedCells": 53262,
+    "fps": 16,
+    "bytes": 1490947,
+    "staticCells": 52831,
+    "dynamicCells": 18849,
+    "changedCells": 75730,
     "loopSeamCells": 0,
-    "cohorts": 6184,
-    "tracks": 244,
-    "paths": 245,
-    "geometryCopies": 78589,
-    "selectionScore": 3160280,
+    "cohorts": 2485,
+    "tracks": 216,
+    "paths": 216,
+    "geometryCopies": 53242,
+    "selectionScore": 2375683,
     "candidateBytes": {
-      "cohorts": 2135813,
-      "intervals": 1480698,
-      "dyadic": 2198821,
-      "hybrid": 2160856
+      "cohorts": 1188144,
+      "intervals": 1188416,
+      "dyadic": 1970487,
+      "hybrid": 1490947
     },
     "candidateMetrics": {
       "cohorts": {
-        "bytes": 2135813,
-        "tracks": 6184,
-        "paths": 6185,
-        "geometryCopies": 7251,
-        "score": 27465477
+        "bytes": 1188144,
+        "tracks": 2485,
+        "paths": 2485,
+        "geometryCopies": 18849,
+        "score": 11366704
       },
       "intervals": {
-        "bytes": 1480698,
-        "tracks": 3126,
-        "paths": 3127,
-        "geometryCopies": 29115,
-        "score": 14284794,
-        "peakVisibleTracks": 756
+        "bytes": 1188416,
+        "tracks": 503,
+        "paths": 503,
+        "geometryCopies": 39683,
+        "score": 3248704,
+        "peakVisibleTracks": 62
       },
       "dyadic": {
-        "bytes": 2198821,
-        "tracks": 236,
-        "paths": 237,
-        "geometryCopies": 80073,
-        "score": 3165477,
-        "peakVisibleTracks": 7
+        "bytes": 1970487,
+        "tracks": 167,
+        "paths": 167,
+        "geometryCopies": 71523,
+        "score": 2654519,
+        "peakVisibleTracks": 5
       },
       "hybrid": {
-        "bytes": 2160856,
-        "tracks": 244,
-        "paths": 245,
-        "geometryCopies": 78589,
-        "score": 3160280,
-        "peakVisibleTracks": 10
+        "bytes": 1490947,
+        "tracks": 216,
+        "paths": 216,
+        "geometryCopies": 53242,
+        "score": 2375683,
+        "peakVisibleTracks": 20
       }
     },
     "skippedCandidates": [
@@ -87,5 +87,106 @@
     "frameError": "zero at sampled grid states",
     "continuousError": "not certified"
   },
-  "phasorReport": null
+  "phasorReport": {
+    "status": "exact",
+    "guarantee": "structural-under-preconditions-not-browser-certified",
+    "effects": [
+      {
+        "target": "story-motion-1",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "width",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      }
+    ],
+    "bytes": 2574
+  },
+  "design": {
+    "revision": 4,
+    "language": "NCM Illustrator-inspired semantic workflow",
+    "conceptualNotProtocolTrace": true,
+    "semanticDescription": "Three graphic objects receive distinct UUID-format identifiers. The objects reorder, but their actual 128-bit identity patterns remain attached to the same objects.",
+    "artboard": [
+      320,
+      224
+    ],
+    "visibleText": "title and subtitle only",
+    "timeline": {
+      "in": [
+        0.04,
+        0.18
+      ],
+      "out": [
+        0.67,
+        0.77
+      ],
+      "event": [
+        0.18,
+        0.67
+      ],
+      "result": [
+        0.68,
+        0.82
+      ]
+    },
+    "proof": {
+      "uuidExamples": [
+        "60a70f45a318407e9d1010af4991c69f",
+        "cd006efd8d5540b0aecbf884254dd8e1",
+        "9d01f6347175469aa941b9aa048c4850"
+      ],
+      "identityInvariant": "each object retains its identifier after reordering"
+    },
+    "stillPhase": 0.7125,
+    "cellPitch": 1
+  }
 }

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESUUID. 128 bits. Distinct identities. Three identity cards shift in depth, each carrying a distinct deterministic 128-bit specimen." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESUUID. 128 bits. Distinct identities. Three graphic objects receive distinct UUID-format identifiers. The objects reorder, but their actual 128-bit identity patterns remain attached to the same objects." width="100%">
 </picture>
 
 RFC 9562 UUIDs for Adobe ExtendScript (ES3)
