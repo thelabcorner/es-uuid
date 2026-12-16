@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "kind": "esuuid-live-verify",
-  "capturedAt": "2026-09-29T19:26:58.571Z",
+  "capturedAt": "2026-12-16T01:48:53.378Z",
   "transport": "ESTC + COMTool Node SDK / script.runFile",
   "pipe": null,
   "target": {
-    "id": "illustrator:cbff673ddab16468d49ba382",
+    "id": "illustrator:83a936cc377a2c50c6660328",
     "host": "illustrator",
-    "processId": 86936,
-    "hostVersion": "30.6.0",
+    "processId": 52544,
+    "hostVersion": "31.0.1",
     "adapterVersion": "0.1.0-dev"
   },
-  "requestId": "esuuid-live-adb432f2cc7c2769-mun2id67",
-  "probeSha256": "adb432f2cc7c27699073c5cb5c18a1c1e5438766fa9113f773cb525e17001e1b",
+  "requestId": "esuuid-live-7556fc8fc970edae-mxph23pi",
+  "probeSha256": "7556fc8fc970edae81f0599cc03f466ed395cc48f336d21823600b597651062b",
   "artifacts": {
-    "esuuidReadableSha256": "bced33eaca05fc2648b9adc246101ada7467622f7c467612c4b9209f344e946f",
-    "esuuidMinifiedSha256": "bae717bfea24d6411a57643a77a4170f3cb5b659e278b893259ee4efcf23ce8c",
+    "esuuidReadableSha256": "70518ab3972c1bfa76c77b3e67054c49a20556fe52a976db0e43b3783fb19ab7",
+    "esuuidMinifiedSha256": "12e743dd32c0b7195ce556e68bdb3467626b1e87333cff42a68b146f8bad30bc",
     "esrandVendorSha256": "c80912c10f9611c78cb2039ad2969dd3281ef2561c9a5d642629ddd97df93c10"
   },
   "checks": 54,
-  "illustrator": "30.6.0",
+  "illustrator": "31.0.1",
   "extendScript": "4.5.6",
-  "result": "ESUUID_LIVE_PASS|54|Illustrator=30.6.0|ExtendScript=4.5.6",
+  "result": "ESUUID_LIVE_PASS|54|Illustrator=31.0.1|ExtendScript=4.5.6",
   "timing": null,
   "targetState": null
 }

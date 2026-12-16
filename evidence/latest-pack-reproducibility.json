@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "esuuid-pack-reproducibility",
-  "capturedAt": "2026-09-29T19:27:15.095Z",
+  "capturedAt": "2026-12-16T01:49:10.005Z",
   "node": "v24.21.0",
   "package": {
-    "filename": "esuuid-0.2.0.tgz",
-    "bytes": 149506,
-    "npmShasum": "21a2ccb94bec71b305d259aa5d9fcd2e903bc56f",
-    "npmIntegrity": "sha512-icsjezHvys4ti6lVmPan1qhWPCbWwQMVti3bMQ5pB7dEFVVNUEObGPQcHdvkAkRI9JVnoyXHntfiqgcpcda1yA==",
+    "filename": "esuuid-0.2.1.tgz",
+    "bytes": 150981,
+    "npmShasum": "707b9a628369f44c06519b6aece969d1abb65a36",
+    "npmIntegrity": "sha512-Jbkfypv9AVvYZyFRFJSdxxQqMqBqQ9GGCvrjzSNJxKC9Czh6TNUSQi1xDAWF8n1w0QvSiWb3tFJKrjygc7U08w==",
     "entryCount": 48
   },
   "install": "npm install --ignore-scripts in clean extracted tarball",
@@ -18,47 +18,47 @@
     {
       "file": "dist/ESUUID.jsx",
       "bytes": 18746,
-      "sha256": "bced33eaca05fc2648b9adc246101ada7467622f7c467612c4b9209f344e946f"
+      "sha256": "70518ab3972c1bfa76c77b3e67054c49a20556fe52a976db0e43b3783fb19ab7"
     },
     {
       "file": "dist/ESUUID.min.jsx",
       "bytes": 14595,
-      "sha256": "bae717bfea24d6411a57643a77a4170f3cb5b659e278b893259ee4efcf23ce8c"
+      "sha256": "12e743dd32c0b7195ce556e68bdb3467626b1e87333cff42a68b146f8bad30bc"
     },
     {
       "file": "dist/ESUUID.facade.jsx",
       "bytes": 18833,
-      "sha256": "c4d2dd946eac0ecef06cb3e0161c9b8586e4f4577cee2306af1158177f8a36a1"
+      "sha256": "83856648a719ce4debf7e892bc43ae7f498f493317286fc290655bb187c1241e"
     },
     {
       "file": "dist/ESUUID.bundle.jsx",
-      "bytes": 89890,
-      "sha256": "3d2187897f09742a54dae07868939ba483257e9a3f9a29ed50bce6075e24cdb0"
+      "bytes": 90883,
+      "sha256": "fb4108fc46faac1ad526276b409562088b0485f35b18ede13abf9fb1df725915"
     },
     {
       "file": "dist/ESUUID.bundle.min.jsx",
-      "bytes": 57606,
-      "sha256": "f59ca7e0e6a8d866194381d9556470c1881a05ae587bfb3fe666e1ad37ce0819"
+      "bytes": 57892,
+      "sha256": "be62729c2927d3c4fd21197e12a53bc070936370fbc1823428b43ecf9eb026bd"
     },
     {
       "file": "dist/ESUUID.manifest.json",
       "bytes": 77143,
-      "sha256": "122837d82e4ab5efc62f6ed0e40c5fb12ccfa288904b0a40edce33cf3ad14615"
+      "sha256": "c1d7cd79abf949b1e15cf0f8a5bc14f7d753b3e2e0d3de63c0bb5ee424d3f5ba"
     },
     {
       "file": "dist/vendor-esuuid.js",
       "bytes": 18746,
-      "sha256": "bced33eaca05fc2648b9adc246101ada7467622f7c467612c4b9209f344e946f"
+      "sha256": "70518ab3972c1bfa76c77b3e67054c49a20556fe52a976db0e43b3783fb19ab7"
     },
     {
       "file": "dist/vendor-esuuid.min.js",
       "bytes": 14595,
-      "sha256": "bae717bfea24d6411a57643a77a4170f3cb5b659e278b893259ee4efcf23ce8c"
+      "sha256": "12e743dd32c0b7195ce556e68bdb3467626b1e87333cff42a68b146f8bad30bc"
     },
     {
       "file": "dist/esuuid-core.esm.mjs",
       "bytes": 20459,
-      "sha256": "300c3a863562fe51ffebbd634d5900a6cbb897ba5fa2283d6efe47038c7bca24"
+      "sha256": "135f3e81d17446816d9af28bebd0d13672c4cb079bed6c2889b916769fbd6618"
     }
   ]
 }

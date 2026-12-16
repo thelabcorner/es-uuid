@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "esuuid-composition-live",
+  "capturedAt": "2026-12-16T01:49:45.832Z",
+  "transport": "ESTC COMTool V2 Node SDK",
+  "artifact": {
+    "file": "dist/ESUUID.bundle.min.jsx",
+    "sha256": "be62729c2927d3c4fd21197e12a53bc070936370fbc1823428b43ecf9eb026bd"
+  },
+  "illustrator": "31.0.1",
+  "extendScript": "4.5.6",
+  "activationOrder": [
+    "esrand@0.2.0",
+    "esuuid@0.2.1"
+  ],
+  "entropy": "ESRAND",
+  "payloadCount": 0,
+  "crossEvaluationDedup": true,
+  "result": "PASS"
+}
