@@ -1,6 +1,6 @@
 {
   "name": "esuuid",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ESUUID — RFC 9562 UUIDs for Adobe ExtendScript ES3, with ESRAND-backed entropy",
   "type": "module",
   "main": "dist/esuuid-core.esm.mjs",

@@ -13,7 +13,7 @@ RFC 9562 UUIDs for Adobe ExtendScript (ES3)
 
 [![RFC 9562](https://img.shields.io/badge/RFC%209562-Appendix%20A%206%2F6-success)](https://www.rfc-editor.org/rfc/rfc9562)
 [![Differential](https://img.shields.io/badge/differential-3%2C225%20uuid%4014.0.2%20checks-purple)](#validation)
-[![Illustrator](https://img.shields.io/badge/Illustrator%2030.6.0-54%2F54%20live-success)](#compatibility)
+[![Illustrator](https://img.shields.io/badge/Illustrator%2031.0.1-54%2F54%20live-success)](#compatibility)
 [![Adobe: Creative Suite](https://img.shields.io/badge/Adobe%20-Creative%20Suite-red?logo=adobe&logoColor=white)](https://extendscript.docsforadobe.dev/)
 [![Engine](https://img.shields.io/badge/ExtendScript-ES3-green)](#compatibility)
 [![Size](https://img.shields.io/badge/minified-14.6%20KB-orange)](#which-artifact-should-i-use)
@@ -215,7 +215,7 @@ from the [Releases page](https://github.com/thelabcorner/es-uuid/releases).**
 | Composing ESUUID into a larger ESPACK distribution | Latest stable | `ESUUID.facade.jsx` + `ESUUID.manifest.json` |
 | Vendoring ESUUID into another generated artifact | Latest stable | `vendor-esuuid.min.js` (readable: `vendor-esuuid.js`) |
 | Consuming the reference core from Node tooling | Latest stable | `esuuid-core.esm.mjs` |
-| Verifying immutable release provenance | Latest stable | `esuuid-v0.2.0.lock.json` + `SHA256SUMS.txt` + the preserved `latest-*.json` evidence assets |
+| Verifying immutable release provenance | Latest stable | `esuuid-v0.2.1.lock.json` + `SHA256SUMS.txt` + the preserved `latest-*.json` evidence assets |
 
 ---
 
@@ -339,7 +339,7 @@ $.writeln("v5: " + stableNameId);
 
 | Name | Value / purpose |
 |---|---|
-| `ESUUID.VERSION` | Library version, currently `0.2.0` |
+| `ESUUID.VERSION` | Library version, currently `0.2.1` |
 | `ESUUID.NIL` | `00000000-0000-0000-0000-000000000000` |
 | `ESUUID.MAX` | `ffffffff-ffff-ffff-ffff-ffffffffffff` |
 | `ESUUID.DNS` | RFC namespace UUID for DNS names |
@@ -450,7 +450,7 @@ emits a warning.
 
 ## Validation
 
-Current 0.2.0 validation on the public-reproducible build:
+Current 0.2.1 validation on the public-reproducible build:
 
 | Check | Command | Result |
 |---|---|---|
@@ -459,7 +459,7 @@ Current 0.2.0 validation on the public-reproducible build:
 | Unit suite | `npm test` | 55/55 checks |
 | Differential parity | `npm run differential` | 3,225/3,225 checks vs. `uuid@14.0.2` |
 | Seeded invariants | `npm run fuzz` | 75,000/75,000 checks |
-| Live Illustrator | `npm run live-verify -- --pipe <runtime>` | 54/54 checks on Illustrator 30.6.0 / ExtendScript 4.5.6 |
+| Live Illustrator | `npm run live-verify -- --pipe <runtime>` | 54/54 checks on Illustrator 31.0.1 / ExtendScript 4.5.6 |
 | Live host benchmark | `npm run live-benchmark -- --pipe <runtime> --rounds 3` | 9/9 benchmark lanes completed, 0 rejected samples |
 
 The differential oracle is [uuidjs/uuid](https://github.com/uuidjs/uuid), version 14.0.2. The live check runs the actual generated `ESUUID.jsx` and `ESUUID.min.jsx` artifacts through COM Tool V2 `script.runFile`, and dogfoods the real sibling ESRAND distribution.
@@ -489,21 +489,21 @@ Name-based UUIDs use an ES3-compatible MD5 implementation for v3 and SHA-1 imple
 
 ## Performance
 
-Measured live on **Adobe Illustrator 30.6.0 / ExtendScript 4.5.6** using the ESTIMER vendor engine lane through COM Tool V2.
+Measured live on **Adobe Illustrator 31.0.1 / ExtendScript 4.5.6** using the ESTIMER vendor engine lane through COM Tool V2.
 
 Protocol: one benchmark lane per `script.runFile`; ESTIMER prime; 5 warmups; 9 measured samples per lane; 3 rounds; batch-normalized per-operation values. The table reports the median across the three round summaries, with the observed minimum and p95 envelope recorded by the benchmark harness.
 
 | Lane | Median us/op | Min us/op | p95 us/op | Median ops/s |
 |---|---:|---:|---:|---:|
-| v4, ESRAND entropy | 47.012 | 44.760 | 50.284 | 21,271 |
-| v4, Math.random fallback | 51.336 | 50.836 | 62.608 | 19,480 |
-| v4, explicit bytes | 37.354 | 35.704 | 45.692 | 26,771 |
-| v7, ESRAND entropy | 53.700 | 51.688 | 66.676 | 18,622 |
-| v7, Math.random fallback | 61.684 | 59.100 | 64.576 | 16,212 |
-| v7, explicit bytes | 45.654 | 43.342 | 51.730 | 21,904 |
-| parse | 135.185 | 123.230 | 149.374 | 7,397 |
-| stringify | 95.471 | 88.325 | 97.147 | 10,474 |
-| v5 | 1,016.220 | 915.400 | 1,190.840 | 984 |
+| v4, ESRAND entropy | 54.888 | 45.812 | 71.232 | 18,219 |
+| v4, Math.random fallback | 56.348 | 51.784 | 94.336 | 17,747 |
+| v4, explicit bytes | 43.286 | 36.592 | 53.834 | 23,102 |
+| v7, ESRAND entropy | 62.644 | 53.388 | 84.676 | 15,963 |
+| v7, Math.random fallback | 75.868 | 62.644 | 89.752 | 13,181 |
+| v7, explicit bytes | 54.948 | 46.294 | 78.248 | 18,199 |
+| parse | 162.620 | 127.038 | 178.524 | 6,149 |
+| stringify | 103.984 | 88.652 | 130.806 | 9,617 |
+| v5 | 1,049.020 | 933.280 | 1,272.140 | 953 |
 
 The `Math.random` lanes measure steady-state fallback generation after the
 one-time warning has already been emitted during warmup. These are host-engine
@@ -537,7 +537,7 @@ For ordinary identifiers, deterministic fixtures, namespace UUIDs, and time-orde
 
 | Target | Status |
 |---|---|
-| Adobe Illustrator 30.6.0 | 54/54 live checks pass |
+| Adobe Illustrator 31.0.1 | 54/54 live checks pass |
 | ExtendScript 4.5.6 | live verified |
 | ExtendScript ES3 grammar | 4/4 generated artifacts pass ESTC `acorn-ecma3` checks |
 | Other Adobe ExtendScript hosts | ES3-compatible build; not yet separately live-certified |
@@ -551,7 +551,7 @@ The runtime library itself does not depend on Node.js. Node is only used for bui
 
 ## Engine quirks that shaped the design
 
-All live observations in this section were verified on **Illustrator 30.6.0 / ExtendScript 4.5.6** unless stated otherwise.
+All live observations in this section were verified on **Illustrator 31.0.1 / ExtendScript 4.5.6** unless stated otherwise.
 
 ### Bitwise composition cannot assume modern parser/minifier behavior
 
@@ -648,7 +648,7 @@ es-uuid/
 │  ├─ latest-live-benchmark.json
 │  └─ latest-pack-reproducibility.json
 ├─ release/
-│  ├─ esuuid-v0.2.0.lock.json
+│  ├─ esuuid-v0.2.1.lock.json
 │  └─ SHA256SUMS.txt
 ├─ esuuid-build.mjs
 ├─ extendscript.estc.config.mjs
@@ -677,3 +677,7 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 ---
 
 <p align="center"><small>ESUUID: RFC 9562 UUID infrastructure for Adobe ExtendScript ES3.</small></p>
+
+## ESPACK 0.5.1 qualification
+
+This packaging update retains the same UUID algorithms and ESRAND 0.2.0 dependency. Both composed variants passed live activation and deduplication. Timing uses the exact historically certified ESTIMER vendor (SHA-256 b723241b512770774367905cdd3d19f0e6287b6cc86bafe2b93038bcfd902aa1), not the older incompatible public v1.0.0 asset. These new host measurements are not a controlled comparison against 0.2.0.

@@ -109,7 +109,7 @@ if (process.argv.indexOf('--node-only') !== -1) {
 }
 
 function run(command, args) {
-  execFileSync(command, args, { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+  execFileSync(command, args, { cwd: ROOT, stdio: 'inherit', timeout: 300000, env: {...process.env, ESMIN_NODE: process.execPath} });
 }
 function need(path, label) {
   if (!existsSync(path)) throw new Error(label + ' not found at ' + path);
@@ -149,6 +149,8 @@ async function buildComposition() {
 
   var packageInfo = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   var esrandPackage = JSON.parse(readFileSync(join(esrandRoot, 'package.json'), 'utf8'));
+  var upstream = JSON.parse(readFileSync(esrandManifest, 'utf8'));
+  if (!upstream.libraries.some(l => l.id === 'esrand' && l.version === esrandPackage.version)) throw new Error('ESRAND package and manifest mismatch');
   var facadePath = join(DIST, 'ESUUID.facade.jsx');
   var facade = readFileSync(join(DIST, 'ESUUID.jsx'), 'utf8') +
     '\n// ESUUID.facade.jsx - loader-free ESUUID global activation for ESPACK v2 composition\n';

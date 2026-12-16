@@ -157,9 +157,9 @@ if (packedManifest.format !== 'espack-manifest' || packedManifest.version !== 2)
 if (
   !packedManifest.composer ||
   packedManifest.composer.name !== 'espack' ||
-  packedManifest.composer.version !== '0.5.0'
+  packedManifest.composer.version !== JSON.parse(readFileSync(join(process.env.ESPACK_ROOT || join(ROOT, '..', 'espack'), 'package.json'), 'utf8')).version
 ) {
-  throw new Error('packed ESUUID manifest does not pin composer espack@0.5.0');
+  throw new Error('packed ESUUID manifest does not match the selected ESPACK composer');
 }
 var packedLibraries = Array.isArray(packedManifest.libraries) ? packedManifest.libraries : [];
 var packedLibraryIds = packedLibraries.map(function (lib) { return lib.id; }).join(',');

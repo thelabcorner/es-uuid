@@ -9,7 +9,7 @@ import { createComToolRunner } from '../../extendscript-toolchain/src/comtool-co
 
 var ROOT = dirname(fileURLToPath(import.meta.url));
 var PROJECT = join(ROOT, '..');
-var BUNDLE = join(PROJECT, 'dist', 'ESUUID.bundle.jsx');
+var BUNDLE = join(PROJECT, 'dist', process.argv.includes('--min') ? 'ESUUID.bundle.min.jsx' : 'ESUUID.bundle.jsx');
 var COM = createComToolRunner();
 
 function fail(message) {
@@ -32,7 +32,8 @@ if (!existsSync(BUNDLE)) {
     } else {
       var path = BUNDLE.replace(/\\/g, '/').replace(/"/g, '\\"');
       var code = [
-        'var g = $.global;',
+        'var g=$.global,names=["ESRAND","ESUUID","ESB64","ESPAK","ESPACK","__ESPAK_LIBRARIES__","atob","btoa"],saved=[],i;for(i=0;i<names.length;i++)saved[i]=[Object.prototype.hasOwnProperty.call(g,names[i]),g[names[i]]];var folders=ExternalObject.searchFolders;',
+        'try {',
         'g.ESRAND = null;',
         'g.ESUUID = null;',
         'g.ESPAK = null;',
@@ -57,14 +58,15 @@ if (!existsSync(BUNDLE)) {
         '  order: order,',
         '  dedup: g.ESUUID === firstFacade,',
         '  payloads: esp.config && esp.config.payloads ? esp.config.payloads.length : -1',
-        '};'
+        '};',
+        '}finally{ExternalObject.searchFolders=folders;for(i=names.length-1;i>=0;i--){try{if(saved[i][0])g[names[i]]=saved[i][1];else delete g[names[i]];}catch(e){}}}'
       ].join('\n');
       var result = await COM.run(['eval', '--code', code], { timeoutMs: 180000 });
       if (!result.ok || !result.result) {
         fail('COMTool V2 evaluation failed: ' + JSON.stringify(result));
       } else {
         var r = result.result;
-        var expected = ['esrand@0.2.0', 'esuuid@0.2.0'];
+        var expected = JSON.parse(readFileSync(join(PROJECT,'dist','ESUUID.manifest.json'),'utf8')).libraries.map(l=>l.id+'@'+l.version);
         var ok =
           r.esrand === true &&
           r.esuuid === true &&
@@ -79,13 +81,13 @@ if (!existsSync(BUNDLE)) {
         } else {
           var evidenceDir = join(PROJECT, 'evidence');
           mkdirSync(evidenceDir, { recursive: true });
-          writeFileSync(join(evidenceDir, 'latest-composition-live.json'), JSON.stringify({
+          writeFileSync(join(evidenceDir, process.argv.includes('--min') ? 'latest-composition-min-live.json' : 'latest-composition-live.json'), JSON.stringify({
             schemaVersion: 1,
             kind: 'esuuid-composition-live',
             capturedAt: new Date().toISOString(),
             transport: 'ESTC COMTool V2 Node SDK',
             artifact: {
-              file: 'dist/ESUUID.bundle.jsx',
+              file: 'dist/'+(process.argv.includes('--min')?'ESUUID.bundle.min.jsx':'ESUUID.bundle.jsx'),
               sha256: sha256(BUNDLE)
             },
             illustrator: r.host,
